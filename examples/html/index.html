@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-ui — HTML example</title>
+
+    <link rel="stylesheet" href="../../dist/tokens.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "lit":                "https://esm.run/lit",
+          "lit/":               "https://esm.run/lit/",
+          "lit-html":           "https://esm.run/lit-html",
+          "lit-html/":          "https://esm.run/lit-html/",
+          "lit-element/":       "https://esm.run/lit-element/",
+          "@lit/reactive-element/": "https://esm.run/@lit/reactive-element/"
+        }
+      }
+    </script>
+
+    <script type="module" src="../../dist/button.js"></script>
+    <script type="module" src="../../dist/alert.js"></script>
+
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 800px; }
+      h2 { margin: 1.5rem 0 0.5rem; }
+      .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+      ui-alert { margin-bottom: 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <h1>my-ui — HTML</h1>
+
+    <h2>Button</h2>
+    <div class="row">
+      <ui-button variant="neutral">Neutral</ui-button>
+      <ui-button variant="primary">Primary</ui-button>
+      <ui-button variant="success">Success</ui-button>
+      <ui-button variant="danger">Danger</ui-button>
+      <ui-button variant="primary" disabled>Disabled</ui-button>
+    </div>
+
+    <h2>Button — sizes</h2>
+    <div class="row">
+      <ui-button size="small" variant="primary">Small</ui-button>
+      <ui-button size="medium" variant="primary">Medium</ui-button>
+      <ui-button size="large" variant="primary">Large</ui-button>
+    </div>
+
+    <h2>Alert</h2>
+    <ui-alert variant="primary">Primary — informational message</ui-alert>
+    <ui-alert variant="success">Success — operation completed</ui-alert>
+    <ui-alert variant="warning">Warning — check your input</ui-alert>
+    <ui-alert variant="danger">Danger — something went wrong</ui-alert>
+
+    <h2>Alert — closable</h2>
+    <ui-alert id="demo-alert" variant="success" closable>
+      Click the X to dismiss (check console)
+    </ui-alert>
+
+    <script type="module">
+      document.getElementById('demo-alert').addEventListener('ui-close', () => {
+        console.log('ui-close event received');
+      });
+    </script>
+  </body>
+</html>

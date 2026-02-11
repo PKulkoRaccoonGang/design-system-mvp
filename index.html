@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-ui dev</title>
+    <link rel="stylesheet" href="/src/tokens.css" />
+    <script type="module" src="/src/index.ts"></script>
+    <style>
+      body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 800px; }
+      section { margin-bottom: 2rem; }
+      h2 { margin-bottom: 0.75rem; }
+      .row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin-bottom: 0.75rem; }
+      ui-alert { margin-bottom: 0.5rem; }
+
+      /* Theme override demo */
+      .theme-purple {
+        --my-color-primary-50: #faf5ff;
+        --my-color-primary-100: #e9d5ff;
+        --my-color-primary-500: #8b5cf6;
+        --my-color-primary-600: #7c3aed;
+        --my-color-primary-700: #6d28d9;
+        --my-focus-ring: #8b5cf6;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>my-ui components</h1>
+
+    <section>
+      <h2>Button — variants</h2>
+      <div class="row">
+        <ui-button variant="neutral">Neutral</ui-button>
+        <ui-button variant="primary">Primary</ui-button>
+        <ui-button variant="success">Success</ui-button>
+        <ui-button variant="danger">Danger</ui-button>
+        <ui-button variant="primary" disabled>Disabled</ui-button>
+      </div>
+
+      <h2>Button — sizes</h2>
+      <div class="row">
+        <ui-button size="small" variant="primary">Small</ui-button>
+        <ui-button size="medium" variant="primary">Medium</ui-button>
+        <ui-button size="large" variant="primary">Large</ui-button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Alert — variants</h2>
+      <ui-alert variant="primary">Primary — informational message</ui-alert>
+      <ui-alert variant="success">Success — operation completed</ui-alert>
+      <ui-alert variant="warning">Warning — check your input</ui-alert>
+      <ui-alert variant="danger">Danger — something went wrong</ui-alert>
+
+      <h2>Alert — closable</h2>
+      <ui-alert variant="success" closable>Closable alert — click the X to fade out</ui-alert>
+      <ui-alert variant="danger" closable>Another closable alert</ui-alert>
+    </section>
+
+    <section class="theme-purple">
+      <h2>Themed (purple override)</h2>
+      <div class="row">
+        <ui-button variant="primary">Purple Primary</ui-button>
+      </div>
+      <ui-alert variant="primary" closable>Purple-themed closable alert</ui-alert>
+    </section>
+
+    <script type="module">
+      document.querySelectorAll('ui-alert').forEach(alert => {
+        alert.addEventListener('ui-close', (e) => {
+          console.log('ui-close fired on', e.target);
+        });
+      });
+    </script>
+  </body>
+</html>
