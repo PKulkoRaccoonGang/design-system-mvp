@@ -2,6 +2,7 @@
 import 'my-ui/tokens.css';
 import 'my-ui/button.js';
 import 'my-ui/alert.js';
+import 'my-ui/badge.js';
 
 function handleClose() {
   console.log('ui-close event received');
@@ -44,5 +45,21 @@ function handleClose() {
     <ui-alert variant="success" closable @ui-close="handleClose">
       Click the X to dismiss (check console)
     </ui-alert>
+
+    <h2>Badge</h2>
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap">
+      <ui-badge variant="primary">Primary</ui-badge>
+      <ui-badge variant="success">Success</ui-badge>
+      <ui-badge variant="warning">Warning</ui-badge>
+      <ui-badge variant="danger">Danger</ui-badge>
+      <ui-badge variant="neutral">Neutral</ui-badge>
+    </div>
+
+    <h2>Badge — pill &amp; pulse</h2>
+    <div style="display: flex; gap: 0.5rem; align-items: center">
+      <ui-badge variant="primary" pill>1</ui-badge>
+      <ui-badge variant="danger" pill>99+</ui-badge>
+      <ui-badge variant="success" pill pulse>Online</ui-badge>
+    </div>
   </div>
 </template>

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import 'my-ui/tokens.css';
 import 'my-ui/button.js';
 import 'my-ui/alert.js';
+import 'my-ui/badge.js';
 
 export default function App() {
   const alertRef = useRef<HTMLElement>(null);
@@ -44,6 +45,22 @@ export default function App() {
       <ui-alert ref={alertRef} variant="success" closable>
         Click the X to dismiss (check console)
       </ui-alert>
+
+      <h2>Badge</h2>
+      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <ui-badge variant="primary">Primary</ui-badge>
+        <ui-badge variant="success">Success</ui-badge>
+        <ui-badge variant="warning">Warning</ui-badge>
+        <ui-badge variant="danger">Danger</ui-badge>
+        <ui-badge variant="neutral">Neutral</ui-badge>
+      </div>
+
+      <h2>Badge — pill &amp; pulse</h2>
+      <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+        <ui-badge variant="primary" pill>1</ui-badge>
+        <ui-badge variant="danger" pill>99+</ui-badge>
+        <ui-badge variant="success" pill pulse>Online</ui-badge>
+      </div>
     </div>
   );
 }

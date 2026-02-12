@@ -15,13 +15,15 @@
           "lit-html":           "https://esm.run/lit-html",
           "lit-html/":          "https://esm.run/lit-html/",
           "lit-element/":       "https://esm.run/lit-element/",
-          "@lit/reactive-element/": "https://esm.run/@lit/reactive-element/"
+          "@lit/reactive-element/": "https://esm.run/@lit/reactive-element/",
+          "@shoelace-style/shoelace/": "https://esm.run/@shoelace-style/shoelace/"
         }
       }
     </script>
 
     <script type="module" src="../../dist/button.js"></script>
     <script type="module" src="../../dist/alert.js"></script>
+    <script type="module" src="../../dist/badge.js"></script>
 
     <style>
       body { font-family: system-ui, sans-serif; padding: 2rem; max-width: 800px; }
@@ -59,6 +61,22 @@
     <ui-alert id="demo-alert" variant="success" closable>
       Click the X to dismiss (check console)
     </ui-alert>
+
+    <h2>Badge</h2>
+    <div class="row">
+      <ui-badge variant="primary">Primary</ui-badge>
+      <ui-badge variant="success">Success</ui-badge>
+      <ui-badge variant="warning">Warning</ui-badge>
+      <ui-badge variant="danger">Danger</ui-badge>
+      <ui-badge variant="neutral">Neutral</ui-badge>
+    </div>
+
+    <h2>Badge — pill &amp; pulse</h2>
+    <div class="row">
+      <ui-badge variant="primary" pill>1</ui-badge>
+      <ui-badge variant="danger" pill>99+</ui-badge>
+      <ui-badge variant="success" pill pulse>Online</ui-badge>
+    </div>
 
     <script type="module">
       document.getElementById('demo-alert').addEventListener('ui-close', () => {

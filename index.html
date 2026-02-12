@@ -57,12 +57,43 @@
       <ui-alert variant="danger" closable>Another closable alert</ui-alert>
     </section>
 
+    <section>
+      <h2>Badge — variants</h2>
+      <div class="row">
+        <ui-badge variant="primary">Primary</ui-badge>
+        <ui-badge variant="success">Success</ui-badge>
+        <ui-badge variant="warning">Warning</ui-badge>
+        <ui-badge variant="danger">Danger</ui-badge>
+        <ui-badge variant="neutral">Neutral</ui-badge>
+      </div>
+
+      <h2>Badge — pill</h2>
+      <div class="row">
+        <ui-badge variant="primary" pill>1</ui-badge>
+        <ui-badge variant="success" pill>25</ui-badge>
+        <ui-badge variant="warning" pill>99+</ui-badge>
+        <ui-badge variant="danger" pill>New</ui-badge>
+        <ui-badge variant="neutral" pill>0</ui-badge>
+      </div>
+
+      <h2>Badge — pulse</h2>
+      <div class="row">
+        <ui-badge variant="primary" pulse>Live</ui-badge>
+        <ui-badge variant="danger" pulse>3</ui-badge>
+        <ui-badge variant="success" pill pulse>Online</ui-badge>
+      </div>
+    </section>
+
     <section class="theme-purple">
       <h2>Themed (purple override)</h2>
       <div class="row">
         <ui-button variant="primary">Purple Primary</ui-button>
       </div>
       <ui-alert variant="primary" closable>Purple-themed closable alert</ui-alert>
+      <div class="row" style="margin-top: 0.75rem;">
+        <ui-badge variant="primary">Purple badge</ui-badge>
+        <ui-badge variant="primary" pill pulse>Live</ui-badge>
+      </div>
     </section>
 
     <script type="module">

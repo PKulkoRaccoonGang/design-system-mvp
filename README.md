@@ -23,13 +23,23 @@ Minimal design system built with [Lit](https://lit.dev/) Web Components. Ships E
 
 **Event:** `ui-close` — fires when the close button is clicked. Bubbles through shadow DOM.
 
+### `<ui-badge>`
+
+Wraps [`sl-badge`](https://shoelace.style/components/badge) from Shoelace — inherits its accessibility (`role="status"`) and animation (pulse) while rendering with the system's design tokens.
+
+| Property  | Type                                                          | Default     |
+|-----------|---------------------------------------------------------------|-------------|
+| `variant` | `primary` \| `success` \| `warning` \| `danger` \| `neutral` | `primary`   |
+| `pill`    | `boolean`                                                     | `false`     |
+| `pulse`   | `boolean`                                                     | `false`     |
+
 ## Installation
 
 ```bash
-npm install my-ui lit
+npm install my-ui lit @shoelace-style/shoelace
 ```
 
-`lit` is a peer dependency — your app must provide it.
+`lit` and `@shoelace-style/shoelace` are peer dependencies — your app must provide them.
 
 ## Importing
 
@@ -37,15 +47,16 @@ npm install my-ui lit
 // Individual components (recommended — tree-shakeable)
 import 'my-ui/button.js';
 import 'my-ui/alert.js';
+import 'my-ui/badge.js';
 
 // All components at once
-import { UiButton, UiAlert } from 'my-ui';
+import { UiButton, UiAlert, UiBadge } from 'my-ui';
 
 // Design tokens
 import 'my-ui/tokens.css';
 
 // Types only (zero runtime cost)
-import type { ButtonVariant, AlertVariant } from 'my-ui';
+import type { ButtonVariant, AlertVariant, BadgeVariant } from 'my-ui';
 ```
 
 ## Usage

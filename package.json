@@ -22,6 +22,10 @@
       "types": "./dist/alert.d.ts",
       "import": "./dist/alert.js"
     },
+    "./badge.js": {
+      "types": "./dist/badge.d.ts",
+      "import": "./dist/badge.js"
+    },
     "./tokens.css": "./dist/tokens.css"
   },
   "scripts": {
@@ -29,6 +33,7 @@
     "build": "vite build && tsc && cp src/tokens.css dist/tokens.css"
   },
   "dependencies": {
+    "@shoelace-style/shoelace": "^2.20.1",
     "lit": "^3.2.0"
   },
   "devDependencies": {
