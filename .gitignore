@@ -2,3 +2,5 @@ node_modules
 dist
 examples/*/node_modules
 examples/*/dist
+custom-elements.json
+storybook-static
